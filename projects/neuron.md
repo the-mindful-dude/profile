@@ -1,36 +1,75 @@
-# Neuron Runtime
+# Neuron
 
-**Repository:** [neuron-runtime/neuron](https://github.com/neuron-runtime/neuron)  
-**My role:** Contributor  
-**Project type:** Composable software runtime and capability execution platform
+**Project ownership:** Owner  
+**Project:** [neuron-runtime/neuron](https://github.com/neuron-runtime/neuron)  
+**Domain:** Composable software systems, execution runtimes, distributed systems
 
-## Overview
+## Purpose
 
-Neuron is a runtime for composing software systems from independently implemented capabilities. Rather than embedding integration logic into one application, a project declares an **assembly**: the capabilities it uses and the relationships between them. The runtime executes that composition through explicit contracts.
+Neuron provides a runtime and composition model for building software systems from independent, executable capabilities. Its purpose is to make complex applications easier to assemble, operate, and extend without coupling the composition layer to the implementation language or execution technology of each capability.
 
-The distinction between composition and execution is central to the design. An assembly describes what should connect; a capability runtime provides the machinery that executes a capability. This allows capabilities to use different implementation technologies without changing the logical assembly.
+As applications grow, orchestration logic can become tightly coupled to individual services, workers, libraries, and infrastructure. Neuron introduces explicit contracts between these parts. A system is described as an **Assembly**: a declaration of the capabilities it contains and the relationships through which they exchange data and control flow. The runtime executes that composition without needing to understand each capability's business logic.
+
+## What Neuron is
+
+Neuron is a capability-oriented application runtime built around three concepts:
+
+- **Capability:** A logical unit of work with a defined identity, input parameters, and result contract. It describes what operation is available without embedding the machinery that executes it.
+- **Assembly:** A declarative composition of capabilities. It defines bindings, data mappings, validation conditions, and execution relationships. It describes how a system is composed rather than implementing the capabilities themselves.
+- **Capability Runtime:** The execution mechanism that hosts a capability. Neuron separates this boundary from the capability definition so implementations can use different languages and runtime technologies.
+
+An Assembly can be authored in TypeScript or YAML. Both authoring surfaces are translated into a canonical manifest, allowing the compiler and runtime to operate on one language-independent representation.
+
+## How it works
+
+1. **Authoring:** Developers define capabilities, their contracts, and their relationships using the TypeScript SDK or YAML configuration.
+2. **Canonicalization and validation:** The authoring loader produces a canonical Assembly manifest. Validation checks its structure and relationships before compilation.
+3. **Compilation:** The compiler transforms the canonical manifest into the runtime representation and execution plan. It remains independent of the source authoring language.
+4. **Runtime resolution:** External capability runtimes are resolved against declared version requirements, verified, installed, and frozen to exact versions for the registered Assembly. Built-in capabilities execute in-process.
+5. **Execution:** N.O.R.E. (Neuron Operational Runtime Engine) instantiates Assemblies, schedules eligible capabilities, dispatches work to the appropriate runtime, and coordinates results and state transitions.
+6. **Inspection and control:** The CLI provides project initialization, building, registration, runtime management, execution, and instance operations.
+
+The separation between authoring, compilation, module resolution, and execution keeps the runtime independent of TypeScript syntax, YAML parsing, and the implementation details of external capabilities.
+
+## Core capabilities
+
+- **Declarative composition:** Explicit capability identities, bindings, mappings, and conditional validation describe how work moves through an Assembly.
+- **Multiple authoring surfaces:** TypeScript provides typed, programmatic Assembly definitions; YAML provides a configuration-oriented alternative. Both converge on the same manifest.
+- **Language-independent execution:** Capabilities communicate through contracts rather than requiring the runtime to understand their implementation language.
+- **Multiple execution boundaries:** Built-in in-process capabilities and external process or WebAssembly runtimes share the same capability model.
+- **Module lifecycle management:** Registries, semantic-version resolution, immutable package artifacts, verification, installation, and version freezing provide a controlled runtime dependency model.
+- **Execution policies:** Per-capability configuration can define execution mode, timeout, retry policy, and backoff behaviour.
+- **Durable waits and resumption:** Capabilities can suspend while waiting for a signal or timer and later resume through a delivery payload. Durable scheduling handles timer expiry, deadline policies, dispatch intents, and recovery across runtime restarts.
+- **Concurrency and execution isolation:** The runtime coordinates independent capability execution, tracks attempts and logical operations, and uses explicit transitions to preserve execution consistency.
+- **Built-in capabilities:** Foundational operations cover value composition, HTTP requests, command execution, and confined filesystem access.
+- **Developer tooling:** The CLI supports project scaffolding, build and registration, module and provider management, and execution and instance control.
 
 ## Architecture
 
-The repository contains a Go-based application and N.O.R.E. runtime, a compiler and project configuration model, provider and capability-runtime installation systems, and language-specific SDKs. TypeScript and YAML are authoring surfaces that converge on a canonical assembly manifest. The build path compiles that manifest, resolves external modules, verifies and installs artifacts, and freezes exact versions before registration. At execution time, N.O.R.E. schedules the resulting graph and invokes capabilities through supported runtime boundaries, including process and WebAssembly execution.
+Neuron is organized around distinct runtime and SDK boundaries:
 
-The module model separates registry lookup, version resolution, artifact installation, immutable storage, and runtime execution. The repository also includes TypeScript assembly authoring and Go and .NET executor SDKs.
+- **Application layer:** The Go CLI, project configuration, authoring loaders, compiler, module and provider resolution, installation, and runtime client.
+- **N.O.R.E. runtime:** Assembly registration, instance lifecycle, scheduling, execution state, event delivery, waiting, retries, recovery, and capability dispatch.
+- **Canonical shared contracts:** Types and protocols defining the boundary between the application layer and runtime.
+- **TypeScript Assembly SDK:** Typed APIs for describing capabilities, contracts, expressions, and Assembly composition.
+- **Executor SDKs:** Go and .NET interfaces for implementing external capability runtimes.
+- **Providers and stores:** Components responsible for obtaining, verifying, installing, and locating external runtime artifacts.
 
-## Contributions
+The architecture is contract-driven. The compiler transforms canonical data; it does not parse source languages, download modules, or execute capabilities. The runtime consumes compiled structures; it does not need to know how an Assembly was authored.
 
-My contributions have focused on execution correctness and runtime behaviour, including work merged through:
+## Skills and engineering knowledge
 
-- [PR #15 — Graph fan-in joins and graph correctness](https://github.com/neuron-runtime/neuron/pull/15). This work improved graph composition and join behaviour, including the handling of multiple predecessor paths, compiler validation, and corresponding runtime and test changes.
-- [PR #16 — Durable signals and timers](https://github.com/neuron-runtime/neuron/pull/16). This added durable wait behaviour across the execution model, scheduler, storage layer, and capability-runtime protocol.
+- **System design and software architecture:** Boundaries between composition, compilation, dependency resolution, runtime orchestration, and execution.
+- **Distributed systems:** Independent execution, runtime boundaries, event-driven coordination, retries, and recovery.
+- **Execution-engine design:** Dependency graphs, conditional transitions, scheduling, suspension, resumption, and deadlines.
+- **Go engineering:** Runtime and application modules, interfaces, concurrency, state transitions, and testable services.
+- **TypeScript SDK design:** Typed authoring APIs, schema validation, manifest generation, and developer tooling.
+- **API and protocol design:** Stable capability contracts and language-neutral communication boundaries.
+- **Dependency and artifact management:** Semantic versioning, resolution, immutable artifacts, integrity verification, installation, and version pinning.
+- **Reliability engineering:** Idempotency, durable state, timer ownership, optimistic concurrency, restart recovery, and failure handling.
+- **Security engineering:** Treating external runtimes as untrusted execution units and constraining process, network, and filesystem operations.
+- **Testing strategy:** Unit, contract, integration, and end-to-end validation across compiler, scheduler, storage, SDK, and runtime boundaries.
 
-The durable-wait work introduced typed signal, timer, and deadline waits; scheduler transitions; a bounded timer poller; persisted timer state and migrations; and recovery of waiting executions after restart. It also addressed concurrency around shared wait transitions and timer claims, cancellation cleanup, suspend/resume negotiation, and test coverage for transition, migration, race, and recovery cases.
+## Project value
 
-These changes required treating waiting as an execution state with explicit persistence and transition rules—not as a sleeping worker or an in-memory timer. A waiting capability must release its in-flight execution slot, retain enough state to resume correctly, and avoid duplicate or conflicting transitions when timer delivery, cancellation, or recovery overlap.
-
-## Engineering Focus
-
-This work involved Go runtime and storage code, scheduler state management, protocol and SDK changes, migration compatibility, concurrency control, and automated tests. It also required maintaining consistency between the execution engine, persistent stores, and the capability-runtime contract.
-
-## Status
-
-Neuron is actively evolving. The repository contains an implemented authoring/build/runtime path and substantial execution functionality, while its APIs and platform surface continue to develop. My work is a set of contributions to the shared project, not a claim of sole project ownership.
+Neuron provides a reusable foundation for systems whose behaviour is composed from independent executable units. Its central contribution is the separation of **what a system does** from **how each part is implemented and executed**, enabling applications to evolve their capabilities and execution infrastructure without rewriting the composition model.

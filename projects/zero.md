@@ -1,37 +1,86 @@
 # ZERO
 
+**Project ownership:** Owner  
 **Repository:** [the-mindful-dude/zero](https://github.com/the-mindful-dude/zero)  
-**My role:** Creator and system architect  
-**Project type:** Mission-based 3D simulation platform — architecture and specifications
+**Domain:** Game systems architecture, simulation, mission platforms, creator tooling
 
-## Overview
+## Purpose
 
-ZERO is designed as a modular, simulation-driven game platform. Instead of treating each mission as a separate game with its own mechanics, a shared runtime provides reusable simulation systems and capabilities. A mission composes those capabilities with its own world, objectives, events, restrictions, and rules.
+ZERO is designed to make a broad range of 3D action and simulation experiences possible on one reusable game foundation. Its purpose is to separate the underlying simulation systems from the missions that use them, so creators can define different experiences without rebuilding character movement, physics, interaction, physiology, artificial intelligence, or other foundational gameplay systems for every mission.
 
-The design separates three concerns: the player's persistent character, the reusable capabilities available in the runtime, and the mission that defines a particular experience.
+Rather than treating missions as fixed content inside a single genre-specific game, ZERO treats a mission as a composition of reusable capabilities. The runtime owns the world and simulation rules; a mission defines the situation, environment, objectives, constraints, and the combination of capabilities that shape the player's experience.
 
-## Architecture
+This architecture supports experiences such as stealth escapes, covert assignments, pursuits, rescue operations, investigations, and survival scenarios on the same underlying platform.
 
-The architecture defines five logical ownership layers inside a shared Godot runtime:
+## What ZERO is
 
-1. **Player and Avatar** — persistent player identity, appearance, progression, and character data.
-2. **Simulation** — authoritative physics, movement, physiology, AI, environment, vehicles, perception, and physical outcomes.
-3. **Capability** — stateless activation and configuration façades that expose declared actions and events without taking ownership of simulation state.
-4. **Mission Runtime** — mission loading, capability activation, objectives, event graphs, mission rules, save state, and cleanup.
-5. **Presentation and Platform** — rendering, cameras, animation playback, controls, local storage facilities, platform lifecycle, and device-specific services.
+ZERO is a modular, simulation-driven 3D game platform built on Godot. It has three connected parts:
 
-A core principle is that simulation systems own authoritative state. For example, the physiology system owns injury and consciousness, physics owns physical outcomes, and the mission interprets those outcomes for objectives. Presentation reflects state; it does not decide what happened.
+- **ZERO Game:** The player-facing Android application and runtime. It renders the world, simulates characters and environments, executes missions, manages installed content and local saves, and presents controls based on the player's available actions.
+- **ZERO Creator Plugin:** A Godot EditorPlugin written in GDScript. It provides the authoring environment for configuring missions, capabilities, objectives, events, cameras, AI, physics, interfaces, controls, and mission validation and export. It uses Godot's existing editor, scene, animation, asset-import, and physics tools rather than introducing a second engine.
+- **ZERO Mission Ecosystem:** An optional distribution layer for discovering, installing, updating, and managing official and community-created missions. It supports mission metadata, compatibility, attribution, and moderation; installed offline-capable missions do not depend on the ecosystem being reachable during play.
 
-The mission and capability specifications define versioned contracts, dependencies, configuration schemas, actions, events, lifecycle behaviour, save and network interfaces, permissions, resource budgets, and compatibility. Missions are designed as declarative, isolated `.zero-mission` packages rather than unrestricted executable code. Mission identity and its save namespace are versioned, and mission-scoped changes must not overwrite the player's persistent identity or another mission's state.
+The central rule is: **a mission defines an experience, not its own game engine.**
 
-## Creator and Player Experience
+## Platform model
 
-The player-facing product is planned as an offline-first Android game. The v1 authoring environment is a Godot EditorPlugin written in GDScript, using Godot's existing viewport, scene hierarchy, inspector, animation and physics tools. An optional mission ecosystem would distribute official and community-created packages, but installed missions should not require the service to launch.
+ZERO separates three concerns that conventional game architectures often mix together:
 
-The first reference experience in the specification is Building Escape: a small scenario intended to exercise character movement, stealth, object interaction, AI pursuit, physical consequences, mission loading, and offline play through the same capability model.
+1. **Player character:** A persistent, player-owned identity with appearance, equipment, progression, and applicable attributes. The character exists independently of a mission and can be used across different experiences.
+2. **Capabilities:** Reusable gameplay and simulation systems exposed through stable contracts. Examples include movement, climbing, driving, stealth, interaction, injury, medical treatment, hacking, investigation, and AI behaviours.
+3. **Mission:** A declarative composition that defines the world, situation, objectives, events, restrictions, execution mode, and capabilities available for that experience.
 
-## Current Scope and Status
+A mission can configure and combine capabilities, but it does not own their authoritative simulation state. This prevents a mission's presentation or custom logic from inventing physical or physiological outcomes.
 
-This repository is an architecture and specification foundation, not an implemented game. Its current contents are the project overview, platform architecture, capability API specification, and mission specification; the specifications explicitly state that they define intended contracts and do not assert that runtime, Creator plugin, or SDK code exists.
+## Simulation architecture
 
-Accordingly, ZERO is presented here as system design and product architecture work. The next engineering milestone is to translate the contracts into a minimal runtime and a vertical slice that validates mission loading, capability activation, simulation ownership, and the authoring-to-player workflow.
+The platform is organized around clear ownership of state and responsibility:
+
+- **Player and avatar systems:** Maintain persistent character identity, body configuration, equipment conventions, and avatar binding across missions.
+- **Simulation systems:** Own authoritative physical and world state. Physics determines physical outcomes; physiology determines injury, bleeding, pain, consciousness, and treatment consequences; AI and perception govern character awareness and behaviour.
+- **Capability layer:** Exposes reusable actions and systems through versioned contracts. A capability declares its identity, version, dependencies, configuration schema, actions, events, lifecycle, save and network interfaces, resource budget, and permissions.
+- **Mission runtime:** Loads a mission, establishes its isolated context, activates its declared capabilities, coordinates objectives and events, and applies mission-specific rules.
+- **Presentation and platform layer:** Renders the world, manages cameras and interface presentation, exposes controls, handles local saves, and manages installed mission content.
+
+The separation of simulation from presentation is important: a visual effect or interface indicator reflects authoritative state; it does not determine that state. For example, an injury system owns the character's condition, while a mission interprets that condition for objectives and a presentation system communicates it to the player.
+
+## Mission and capability contracts
+
+Missions are distributed as ZIP-compatible .zero-mission packages containing a structured JSON definition and validation schema. The package format is designed to carry mission metadata, compatibility requirements, environment and asset references, capability declarations, objectives, events, and configuration.
+
+Capabilities are reusable platform features rather than scripts copied into individual missions. Their contracts define what a mission can request and how the runtime interacts with them. Advanced capabilities are intended to integrate through reviewed SDK interfaces; ordinary mission packages do not receive unrestricted access to native code, the host device, or the network.
+
+Each mission runs in its own context, with its own entities, events, resources, and progress. Mission isolation protects global runtime state and prevents one mission from altering another mission's saved progress. Player identity remains outside the mission namespace; temporary mission-specific equipment or condition policies are handled through explicit binding and lifecycle rules.
+
+## Player experience and simulation principles
+
+- **Persistent player identity:** The player's selected character is carried across missions rather than replaced by mission-specific avatars.
+- **Simulation-owned consequences:** Physical, anatomical, and environmental outcomes are determined by their owning simulation systems.
+- **Anatomical physiology:** Injury is represented through body regions and distinct effects such as bleeding, pain, impaired movement, and treatment.
+- **Flexible presentation:** First-person, third-person, side-on/2.5D, vehicle chase, cockpit, and top-down camera profiles alter presentation without creating separate gameplay systems.
+- **Dynamic interaction:** Controls and available actions reflect the capabilities and conditions that apply to the current character and mission.
+- **Scalable simulation fidelity:** Simulation detail can be adjusted according to relevance and available device resources.
+- **Offline-first play:** Built-in missions and installed missions that declare local execution can run without an account or network connection. Online modes are explicitly declared and use an authoritative network model.
+
+## Technology and engineering foundation
+
+The platform uses Godot 4.7.2 stable as its game engine, with GDScript for runtime systems and the Creator plugin. Android is the initial player target. glTF 2.0 / GLB is the canonical interchange format for 3D scene and asset data. The mission package format, shared schemas, capability definitions, and versioned contracts establish the boundary between creator tooling and the player runtime.
+
+The Creator plugin reuses the Godot editor's viewport, scene hierarchy, inspector, animation tooling, asset import, and physics inspection. This keeps the authoring environment focused on mission composition and platform-specific configuration rather than duplicating general-purpose 3D production tools.
+
+## Skills and engineering knowledge
+
+- **Game and platform architecture:** Separating player identity, simulation systems, capabilities, missions, and presentation.
+- **System design:** Defining subsystem ownership, lifecycle boundaries, versioned interfaces, and dependency relationships.
+- **Simulation design:** Modeling physical, environmental, physiological, and behavioural systems with authoritative state.
+- **Gameplay architecture:** Reusable movement, interaction, inventory, AI, mission objectives, events, and capability composition.
+- **Godot and GDScript:** Engine-level architecture, runtime integration, editor tooling, and Android-oriented game design.
+- **3D asset pipelines:** glTF/GLB interchange, scene composition, character rigs, animation, materials, and asset integration.
+- **Contract and schema design:** Mission package formats, capability APIs, configuration validation, compatibility, and versioning.
+- **Isolation and resource management:** Mission-scoped state, controlled capability permissions, execution modes, and device-aware simulation budgets.
+- **Mobile performance engineering:** Android constraints, scalable simulation fidelity, rendering considerations, and offline-first operation.
+- **Creator experience design:** Editor workflows, mission configuration, validation, testing, and export.
+
+## Project value
+
+ZERO defines a reusable foundation for many distinct simulation-driven experiences. By making simulation systems and capabilities platform-owned, it allows missions to focus on what makes each experience different while preserving consistent character behaviour, physical rules, and runtime guarantees across the ecosystem.

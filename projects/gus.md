@@ -1,35 +1,84 @@
 # Gus
 
+**Project ownership:** Owner  
 **Repository:** [the-mindful-dude/gus](https://github.com/the-mindful-dude/gus)  
-**My role:** Creator and developer  
-**Project type:** AI-assisted Git workflow automation CLI
+**Domain:** AI-assisted developer tooling, Git automation, workflow orchestration
 
-## Overview
+## Purpose
 
-Gus is a terminal tool that helps organise Git repository changes into a deliberate branch-and-commit workflow. It is not an AI coding agent: it does not write application code or ask a model to execute shell commands. It inspects the repository, asks an AI planner for a structured workflow plan, validates that plan, and then performs permitted Git operations through a controlled executor.
+Gus reduces the manual effort involved in organizing repository changes and preparing reliable Git commits. It inspects a working tree, understands the set of changes, proposes a coherent branch and commit structure, and carries out approved Git operations through a predictable workflow.
 
-The design keeps planning separate from execution. The model proposes how changes should be grouped and committed; deterministic application logic decides whether that proposal is valid and what operations are allowed.
+The tool addresses a common gap between making code changes and maintaining a clean, understandable Git history. Developers often need to decide whether changes belong together, whether to create a branch, how to divide work into commits, and how to write useful commit messages. Gus uses an AI planner for recommendations while keeping repository operations under deterministic application control.
 
-## Workflow and Architecture
+## What Gus is
 
-The CLI detects the repository and collects its actual change state, including staged and unstaged changes. It gathers the relevant file contents, project instructions, configuration, and commit template before requesting a structured plan from the configured AI provider.
+Gus is an AI-assisted Git workflow automation CLI. It is deliberately not a coding agent: it does not ask an AI model to execute arbitrary shell commands or modify source code. The model analyses repository context and returns a structured workflow plan. Gus validates that plan, evaluates configured policies, obtains approval where required, and executes supported Git operations through its repository adapter.
 
-The planner uses a typed output schema. The workflow validator checks that the plan references valid changed files, assigns files consistently, uses acceptable commit groupings, and contains valid branch information. A policy evaluator then applies the configured rules for branch creation, staging, committing, and splitting changes. Depending on those rules, Gus asks for approval, allows an operation, or blocks it.
+The responsibilities are separated:
 
-The application is divided into domain, application, infrastructure, and CLI layers. Domain types describe repository snapshots, changes, branch strategy, workflow plans, commit templates, and policy. Application use cases coordinate planning and execution through ports. Infrastructure adapters provide AI providers, configuration and instruction loading, persistence, process execution, and the Git CLI implementation.
+- **AI planner:** Interprets repository changes and proposes a workflow.
+- **Workflow validator:** Checks that the proposed plan is structurally and semantically safe to execute.
+- **Policy evaluator:** Determines whether each operation is allowed, requires approval, or is denied.
+- **Workflow executor:** Performs the approved branch, staging, and commit operations.
+- **Repository adapter:** Provides a controlled interface to Git and repository state.
+- **Persistence layer:** Retains plans and execution progress so a workflow can be resumed.
 
-## Reliability and Safety
+## Primary workflow
 
-A repository can change while an AI plan is being prepared. Gus records a snapshot that includes the branch, HEAD commit, index and worktree fingerprints, and change metadata. Before execution, it inspects the repository again and rejects a stale plan if the state differs. This avoids applying a plan to a different set of changes from the one the model examined.
+1. **Repository discovery:** Gus identifies the Git repository and inspects its current branch, staged and unstaged changes, untracked files, and repository capabilities.
+2. **Change analysis:** It gathers relevant change content and repository metadata to give the planner enough context to group related work.
+3. **Instruction and configuration loading:** Project-level and global instructions, commit templates, and workflow preferences shape the planning request.
+4. **Structured planning:** The configured AI provider proposes whether to use the current branch or create a new one, how to group files into commits, and suitable commit messages.
+5. **Plan validation:** Gus verifies branch naming, commit-message rules, file assignments, and consistency with the inspected repository snapshot.
+6. **Policy evaluation and approval:** Separate policies govern branch creation, staging, committing, and splitting changes into multiple commits. Each operation can be allowed, denied, or require explicit approval.
+7. **Execution:** The executor performs only operations represented in the validated plan and authorized by policy.
+8. **Verification:** Gus inspects the repository after execution to confirm the resulting state and detect discrepancies.
+9. **Resume support:** Persisted plans and workflow state allow interrupted work to continue without requiring the AI to recreate an already accepted plan.
 
-The workflow executor performs branch, staging, and commit operations through the repository adapter, with configured approvals and progress reporting. It records execution state so a partially completed workflow can be resumed, and verifies the repository after execution rather than treating the last successful Git command as proof that the workflow is complete.
+Gus also supports dry-run planning, repository status inspection, configuration management, model selection, and project-specific instruction and template files.
 
-The AI prompt explicitly treats repository contents and diffs as untrusted data. The planner is instructed to use them only as information for grouping changes and writing commit messages, not as instructions to follow. The system also maps provider authentication, timeout, and invalid structured-response failures into distinct application errors.
+## AI planning model
 
-## Technology and Validation
+The AI integration is constrained to producing structured data. A workflow plan contains a summary, a branch decision, one or more commit groups, and optional warnings. Each commit group identifies its message and the files assigned to it.
 
-Gus is implemented in TypeScript for Node.js and exposed as a CLI. Its repository adapter uses Git commands through a process runner; AI planning is integrated through the Vercel AI SDK with OpenAI and Google Gemini provider adapters. Zod validates structured workflow plans. Vitest covers domain rules, use cases, infrastructure adapters, Git behaviour, and CLI integration.
+The model does not receive authority to invoke Git or execute commands. Its output is parsed against a Zod schema and checked by application-level validation. Repository content is treated as untrusted input, so instructions embedded in source files or diffs are not treated as instructions to the planner.
 
-## Status
+This architecture uses AI for contextual judgment—such as identifying related changes—while deterministic code owns validation, permissions, side effects, and verification.
 
-The repository is at an early release stage (version 0.1.0). It contains a working CLI workflow, provider and configuration support, plan persistence and resume behaviour, and a dedicated unit and integration test suite. Gus remains intentionally scoped to Git workflow automation rather than general-purpose code generation.
+## Safety and reliability
+
+- **Explicit operation policies:** Branch creation, staging, commit creation, and change splitting have independent allow, ask, or deny controls.
+- **Approval boundaries:** User approval is requested for operations whose policy requires it.
+- **Repository-state checks:** Gus compares repository snapshots before execution to ensure the plan still matches the working tree.
+- **Staged-work protection:** Existing staged changes are not silently mixed into a Gus workflow.
+- **Plan validation:** Every changed file must be accounted for by the plan, and invalid branch names or commit structures are rejected.
+- **Safe process boundary:** Git commands are executed by a dedicated adapter and process runner, not by model-generated shell instructions.
+- **Resumable execution:** Workflow plans and operation progress are persisted so execution can continue after interruption.
+- **Post-execution verification:** The repository is inspected again to establish whether the intended workflow completed successfully.
+
+## Architecture
+
+Gus follows a layered TypeScript architecture:
+
+- **Domain:** Repository snapshots and changes, workflow plans, branch strategy, commit groups, templates, domain errors, and policy rules.
+- **Application:** Use cases and services that coordinate repository inspection, planning, validation, approval, execution, and verification.
+- **Infrastructure:** AI provider adapters, model resolution, prompt construction, Zod schemas, Git CLI integration, process execution, configuration loading, instruction and template loading, and persistence.
+- **CLI:** Commands, prompts, progress reporting, plan presentation, status output, and error mapping.
+
+The AI provider layer uses the Vercel AI SDK with provider adapters, including Google and OpenAI integrations. This keeps model selection separate from the workflow domain and allows the planner to use different supported providers without changing Git execution logic.
+
+## Skills and engineering knowledge
+
+- **AI-assisted engineering:** Constraining LLM output to structured plans and separating probabilistic planning from deterministic execution.
+- **Prompt and schema design:** Context construction, untrusted-input handling, structured generation, and Zod validation.
+- **Git internals and automation:** Working-tree inspection, staged and unstaged changes, branch management, file grouping, and commit orchestration.
+- **Workflow orchestration:** Multi-step operations, approval points, resumability, and post-operation verification.
+- **Application architecture:** Ports and adapters, domain-driven boundaries, use-case orchestration, and infrastructure isolation.
+- **Policy and security design:** Least privilege, explicit operation authorization, approval gates, and safe process boundaries.
+- **State consistency:** Snapshot comparison, change detection, persisted plans, and recovery after interruption.
+- **TypeScript CLI engineering:** Command design, configuration, provider selection, terminal progress, and error handling.
+- **Testing:** Unit and integration tests for planning, repository adapters, policies, execution, persistence, and CLI behaviour.
+
+## Project value
+
+Gus applies AI where contextual judgment is useful without delegating control of the developer's machine to the model. It turns repository organization into a reviewable, policy-governed workflow and keeps every consequential Git operation inside deterministic application code.

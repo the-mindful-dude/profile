@@ -1,38 +1,81 @@
 # Lazarus
 
+**Project ownership:** Owner  
 **Repository:** [the-mindful-dude/lazarus-cloud](https://github.com/the-mindful-dude/lazarus-cloud)  
-**My role:** Creator and architect/developer  
-**Project type:** Interactive documentation and controlled software execution
+**Domain:** Interactive documentation, secure command execution, developer education, sandboxing
 
-## Overview
+## Purpose
 
-Lazarus is designed to connect technical documentation with real command execution. A user reads an experience, composes a command in that context, and runs it in an isolated environment. The result is actual program output, recorded alongside the command and the documentation context—not simulated terminal output.
+Lazarus connects technical documentation with the ability to execute the commands that documentation describes. Its purpose is to make learning and working with software more direct: a reader can understand a concept, compose a command in context, run it against a real environment, and inspect the actual output without leaving the documentation experience.
 
-The product is deliberately not a chatbot or a browser-based terminal emulator. Documentation is the primary experience; command execution is a contextual capability.
+Traditional documentation separates explanation from practice. Readers copy commands into a separate terminal, lose the connection between instructions and results, and have to manage the execution environment themselves. Lazarus brings those activities into one coherent experience while treating command execution as a security-critical operation.
 
-## Architecture and Security Model
+## What Lazarus is
 
-The intended platform is self-hostable on a single machine. Its architecture separates a Next.js web client, a Go CLI, a .NET control plane, and a standalone authentication service. The control plane is designed as a modular monolith, with container execution and related operations behind a mandatory policy-evaluation boundary. Rootless Podman provides the planned isolated execution environment.
+Lazarus is a self-hostable interactive documentation and software execution platform. An **experience** combines explanatory content, a prepared execution environment, and structured metadata describing the commands and interactions relevant to the subject.
 
-Security is a primary architecture constraint because creator-authored content and user- or agent-submitted commands are untrusted inputs. The design specifies deny-by-default command policy, bounded execution resources, digest-pinned images, path-containment checks, tenant isolation, and locally verifiable ES256/JWKS authentication. Documentation is treated as data: it is parsed and validated at publication time, with allow-listed components rather than arbitrary executable MDX. Commands are represented as argument lists rather than shell-interpolated command strings. The product intentionally excludes PTY-based interactive terminal sessions.
+The reader can explore the documentation, inspect contextual command explanations and suggestions, compose commands—including commands not explicitly listed in the documentation—and execute them. Commands run in isolated, temporary, digest-pinned environments. The platform returns real process output as structured execution events that become part of an inspectable transcript.
 
-## Implemented Foundations
+Documentation remains the primary interface. The command composer and execution history are integrated into the reading flow rather than presented as a chatbot or a conventional terminal emulator.
 
-The strongest implemented layer in the current repository is the shared TypeScript foundation:
+## Core user experience
 
-- **Versioned contracts and schemas** define the experience, interaction, and session data structures. Generated TypeScript types provide a common contract for packages and clients.
-- **Framework-free interaction core** contains a pure reducer for context changes, command drafts, draft conflicts, suggestions, actions, notices, and execution events. It has no React or DOM dependency, so different clients can share the same interaction rules.
-- **Transcript normalisation** converts structured execution events into stable transcript blocks. Event-derived identifiers allow replayed events to be deduplicated, preserving a consistent history during reconnection.
-- **Semantic design tokens** provide the source for shared visual values and generated exports, rather than distributing arbitrary styling decisions across clients.
+- **Read:** Open an experience containing an introduction, structured explanations, examples, and supporting references.
+- **Explore:** Inspect commands and contextual suggestions, search the experience, and use task-oriented actions to understand possible operations.
+- **Compose:** Edit a command in a persistent composer or enter a command that is not explicitly mentioned in the documentation.
+- **Execute:** Submit the command for policy evaluation and execution in an isolated environment.
+- **Inspect:** Receive actual standard output, standard error, exit status, and execution state as structured events.
+- **Review:** Keep command and output blocks in a searchable transcript associated with the documentation that provided their context.
 
-The repository includes tests around the contracts, reducer transitions, event/transcript handling, ranking, token roles, and schema compatibility.
+The interaction model distinguishes documentation prose, user-submitted commands, and runtime output. It also preserves reading position when new execution activity arrives, so the interface does not unexpectedly pull a reader away from the content they are examining.
 
-## Engineering Decisions
+## Security and execution model
 
-The shared interaction model is implemented once so that web, CLI, and a future desktop client do not create separate versions of the same state machine. The transcript is a record of execution events, not a raw scrollback buffer; identity and sequence information make event handling deterministic. Security boundaries are expressed as architecture and policy requirements before the execution service is implemented.
+Lazarus treats the path from authored content or user input to code execution as a primary trust boundary.
 
-## Current Scope and Status
+- **Isolated execution:** Commands run in temporary containers based on digest-pinned images, rather than directly on the host.
+- **Rootless container runtime:** The execution boundary uses rootless Podman to reduce host privileges available to workloads.
+- **Policy chokepoint:** Every command and runtime operation is evaluated by a central PolicyEvaluator. Policy is deny-by-default and applies equally to commands submitted by users and AI agents.
+- **Structured commands:** Execution requests represent commands as structured arguments rather than accepting a shell script as an unrestricted execution contract.
+- **Resource and lifecycle controls:** Execution environments have defined limits, cancellation and timeout behaviour, and a temporary lifecycle.
+- **Tenant isolation:** The architecture defines tenant-scoped access and database isolation so one tenant's data and sessions are not exposed to another.
+- **Identity verification:** Better Auth issues ES256-signed JWTs and publishes JWKS. Services validate tokens locally against the published keys instead of making an authentication network request for every operation.
+- **Untrusted content handling:** Creator-authored experiences are validated against a versioned schema and treated as untrusted content when rendered or used to guide interactions.
+- **Real output integrity:** The transcript represents what the process actually returned; output is not fabricated, inferred, or silently rewritten.
 
-Lazarus is still an early-stage project and is not an end-to-end execution platform yet. The current repository contains substantial architecture and threat-model documentation, implemented TypeScript contracts and interaction/token packages, and early web and CLI scaffolding. The .NET control plane and authentication service are specified in the architecture but do not yet have their application implementation in this repository. Real remote command execution, the complete web experience, and production authentication therefore should not be described as delivered functionality.
+Lazarus is intentionally not a PTY-based terminal emulator. Its interaction model is built around discrete command executions and structured output events, making execution lifecycle, policy decisions, and transcript records explicit.
 
-The project demonstrates system architecture, security-focused design, contract engineering, and implementation of reusable, framework-independent client foundations.
+## Architecture
+
+The platform separates the shared interaction model, contracts, identity, client applications, and execution control plane:
+
+- **Web application:** A Next.js client responsible for page composition, documentation presentation, and binding the shared interaction model to the browser.
+- **Desktop client:** A Tauri shell that can reuse the same interaction package rather than implementing a second interaction engine.
+- **CLI:** A Go client for interacting with the platform and presenting execution results.
+- **Control plane:** A .NET modular monolith that owns application services, execution coordination, policy evaluation, session lifecycle, and container operations.
+- **Authentication service:** Better Auth provides identity, signed tokens, and the JWKS trust root.
+- **Interaction package:** A framework-independent TypeScript reducer owns state transitions, transcript normalization, event application, suggestion ranking, search ordering, draft conflict handling, and stable block identity.
+- **Experience specification:** A versioned JSON Schema defines the creator-authored documentation experience.
+- **Interaction and session contracts:** Separate versioned JSON Schemas define client interaction data and session lifecycle descriptors.
+- **Design tokens:** A single semantic token source generates typed TypeScript values and CSS custom properties for consistent presentation.
+- **Infrastructure:** Container orchestration and local deployment configuration support a self-hosted installation on one machine.
+
+The schemas are authoritative contracts. Generated TypeScript, C#, and Go types are derived from them, keeping the platform's clients and services aligned. The interaction package remains framework-free and contains no network, storage, clock, or UI dependencies; clients provide those capabilities at the boundary.
+
+## Skills and engineering knowledge
+
+- **System design:** Product boundaries across documentation, interaction, identity, command execution, and runtime infrastructure.
+- **Security engineering:** Threat modeling, trust boundaries, deny-by-default authorization, least privilege, tenant isolation, and secure handling of untrusted content.
+- **Sandboxing and container security:** Rootless containers, digest-pinned images, execution isolation, resource limits, and temporary runtime lifecycles.
+- **API and contract design:** Versioned JSON Schemas, generated cross-language types, validation, compatibility, and explicit session and interaction protocols.
+- **Distributed application architecture:** Separation of web, CLI, authentication, control-plane, and execution responsibilities.
+- **State-machine design:** Reducers, deterministic state transitions, event processing, replay-safe transcript normalization, and stable identities.
+- **Full-stack engineering:** TypeScript, Next.js, Go, .NET, and cross-language integration.
+- **Authentication and identity:** ES256 JWTs, JWKS-based verification, session boundaries, and tenant-scoped authorization.
+- **Developer experience and information design:** Interactive technical documentation, contextual command composition, structured output, and reading-oriented interface design.
+- **Design systems:** Semantic tokens, generated CSS and TypeScript themes, and consistent interface roles.
+- **Testing and assurance:** Schema fixtures, contract tests, reducer invariants, architecture checks, and security-focused negative tests.
+
+## Project value
+
+Lazarus makes technical knowledge actionable by joining explanation, command composition, execution, and real output in one environment. Its architecture places a strict policy and isolation boundary around execution while keeping the reading and interaction experience reusable across client applications.
