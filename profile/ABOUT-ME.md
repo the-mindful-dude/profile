@@ -1,6 +1,6 @@
 # About Me
 
-I'm a software engineer focused on designing and building well-structured software systems. I'm particularly interested in developer tools, platform and runtime infrastructure, and products where multiple components need to work together reliably.
+I'm a software engineer focused on designing and building well-structured software systems. I'm particularly interested in development tools, platform and runtime infrastructure, and products where multiple components need to work together reliably.
 
 My approach starts with understanding the problem and its constraints. I work from requirements into system boundaries, contracts, component responsibilities, and implementation decisions, then validate how those parts behave together. I value explicit interfaces, predictable state transitions, secure execution boundaries, maintainability, and clear technical reasoning over unnecessary complexity.
 
@@ -15,7 +15,7 @@ I review the resulting changes, consider their effect on surrounding modules, an
 ## Engineering Interests
 
 - Software architecture, modular design, and explicit contracts
-- Developer platforms, CLI tools, registries, and installation systems
+- Development platforms, CLI tools, registries, and installation systems
 - Runtime execution, workflow orchestration, and durable state
 - TypeScript, Node.js, React, and Go engineering
 - AI-assisted engineering workflows, agent orchestration, and guarded automation
