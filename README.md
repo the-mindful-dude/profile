@@ -10,24 +10,32 @@ This repository brings together the facts, experience, skills, education, projec
 profile/
 ├── README.md
 ├── profile/
+│   └── ABOUT-ME.md
 ├── experience/
+│   └── EXPERIENCE.md
 ├── education/
+│   └── EDUCATION.md
 ├── skills/
+│   └── SKILLS.md
 ├── projects/
+│   └── [one case-study file per project]
 ├── documents/
+│   ├── DOCUMENT-STANDARDS.md
 │   ├── resumes/
 │   ├── cover-letters/
 │   └── portfolio/
 └── templates/
+    ├── EMAIL-TEMPLATE.md
+    └── COVER-LETTER-TEMPLATE.md
 ```
 
 - **profile/** — Professional identity, contact preferences, career summary, and positioning.
 - **experience/** — Employment, freelance work, open-source contributions, volunteering, and other relevant experience. Clearly identify the nature of each engagement.
-- **education/** — Formal education, relevant learning, certifications, and other verifiable qualifications.
+- **education/** — [EDUCATION.md](education/EDUCATION.md) records formal education status and self-directed professional learning.
 - **skills/** — Technical skills, engineering practices, tools, and demonstrated areas of competence.
 - **projects/** — One Markdown case-study file per project. Keep each project self-contained in its own file.
-- **documents/** — Prepared or application-ready document outputs, organized by type.
-- **templates/** — Reusable starting points for resumes, cover letters, and application emails.
+- **documents/** — [DOCUMENT-STANDARDS.md](documents/DOCUMENT-STANDARDS.md) defines Markdown, DOCX, and PDF usage, the white-and-gold visual system, typography, layout, and ATS guidance. Prepared outputs are organized by type.
+- **templates/** — [EMAIL-TEMPLATE.md](templates/EMAIL-TEMPLATE.md) and [COVER-LETTER-TEMPLATE.md](templates/COVER-LETTER-TEMPLATE.md) provide concise, reusable professional correspondence templates.
 
 The Markdown files in the profile, experience, education, skills, and projects folders are the primary records. Files in `documents/` are presentation-ready outputs derived from those records.
 
