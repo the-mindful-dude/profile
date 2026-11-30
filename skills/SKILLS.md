@@ -1,6 +1,6 @@
 # Skills & Engineering Capabilities
 
-My profile is that of a generalist software engineer: I work across application development, backend systems, developer tooling, architecture, and product interfaces. I choose technologies and design boundaries according to the problem rather than treating one framework or layer as the limit of my work.
+My profile is that of a generalist software engineer: I work across application development, backend systems, development tooling, architecture, and product interfaces. I choose technologies and design boundaries according to the problem rather than treating one framework or layer as the limit of my work.
 
 This inventory is grounded in the engineering work and system designs documented in the portfolio. It is not a proficiency-rating list; project-specific design work is identified separately from implemented engineering.
 
