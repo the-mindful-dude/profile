@@ -17,7 +17,7 @@ This inventory is grounded in the engineering work and system designs documented
 
 Technologies represented in the portfolio include:
 
-- **TypeScript and JavaScript:** Application logic, SDKs, developer tools, shared packages, web applications, CLI applications, schema-driven APIs, and integration layers.
+- **TypeScript and JavaScript:** Application logic, SDKs, development tools, shared packages, web applications, CLI applications, schema-driven APIs, and integration layers.
 - **Go:** CLI applications, backend services, runtime components, process integration, and execution tooling.
 - **C# and .NET:** Backend application architecture, modular service boundaries, and cross-language platform integration.
 - **React and Next.js:** Component-based interfaces, application composition, and web experiences.
@@ -80,7 +80,7 @@ Engineering direction, design trade-offs, integration decisions, and responsibil
 - **Interaction architecture:** Framework-independent reducers, deterministic state transitions, event handling, and reusable interaction logic.
 - **Developer experience:** Interfaces that make complex systems understandable through clear feedback, contextual actions, and predictable interaction.
 
-## Developer Tools, CLIs, and Reuse Platforms
+## Development Tools, CLIs, and Reuse Platforms
 
 - **CLI engineering:** Command design, configuration, project discovery, prompts, progress reporting, error handling, and automation workflows.
 - **Registry and package systems:** Asset identity, manifests, dependency graphs, version resolution, artifact distribution, and library organization.
