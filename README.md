@@ -39,6 +39,14 @@ profile/
 
 The Markdown files in the profile, experience, education, skills, and projects folders are the primary records. Files in `documents/` are presentation-ready outputs derived from those records.
 
+## Career Documents
+
+The broad Senior Software Engineer materials are maintained in these files:
+
+- [Master CV](documents/master-cv.md) — comprehensive professional record with a separate page for each independent project.
+- [Senior Software Engineer resume](documents/resumes/senior-software-engineer-resume.md) — concise, role-neutral resume.
+- [Engineering portfolio](documents/portfolio/engineering-portfolio.md) — standalone project case studies.
+
 ## Professional positioning
 
 The materials should communicate practical software-engineering ability: understanding a problem, translating requirements into a sound design, making and explaining technical decisions, implementing systems, and validating the result.
