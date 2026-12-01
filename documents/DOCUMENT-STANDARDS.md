@@ -108,23 +108,12 @@ A restrained gold line or small heading accent is acceptable only when it does n
 
 ## 6. Cover Letters and Emails
 
-### Cover letters
-
-- Normally keep the letter to one page.
-- Target approximately 250–350 words unless the employer requests otherwise.
-- Use the same typography and restrained gold accent as the CV.
-- Address the actual role and organisation.
-- Use one or two relevant examples rather than repeating the entire work history.
-- Keep the tone direct, confident, mature, and honest.
-- Do not use generic enthusiasm, inflated adjectives, or unsupported claims.
-
-### Application emails
-
-- Keep the email concise and purposeful.
-- Use a specific subject line.
-- Identify the role or reason for writing.
+- Keep both short; the cover letter stays well within one page.
+- Do not name a specific company or organisation in the general versions.
+- Do not describe projects, work experience or skills.
+- Express enthusiasm, honesty and openness to feedback without sounding desperate.
+- Keep the application email in Markdown only, ready to copy and paste.
 - Mention only documents that are actually attached.
-- Let the cover letter and CV carry the detailed case.
 
 ## 7. PDF Export and Quality Check
 
