@@ -2,243 +2,216 @@
 
 **Senior Software Engineer**
 
-Kano, Nigeria  |  muhammad.awaisu.ahmed@gmail.com  |  +234 813 805 3350
+Kano, Nigeria  |  [muhammad.awaisu.ahmed@gmail.com](mailto:muhammad.awaisu.ahmed@gmail.com)  |  [+234 813 805 3350](tel:+2348138053350)
 
-X: @TheMindfulDude1  |  LinkedIn: linkedin.com/in/muhammad-a-ahmed  |  GitHub: github.com/the-mindful-dude
+[X: @TheMindfulDude1](https://x.com/TheMindfulDude1)  |  [LinkedIn: muhammad-a-ahmed](https://www.linkedin.com/in/muhammad-a-ahmed)  |  [GitHub: the-mindful-dude](https://github.com/the-mindful-dude)
 
 ## Professional Summary
 
-Senior Software Engineer with professional experience in backend engineering and a broad independent engineering practice across application development, APIs, development platforms, and runtime systems. Experienced in translating product and operational needs into system designs, useful software, and maintainable application behaviour. Work spans TypeScript and JavaScript, React and Next.js, Node.js, Go, C#/.NET, data systems, and AI-enabled workflows. Takes a practical approach to requirements, system boundaries, integration, security, testing, and cross-functional delivery.
+Senior Software Engineer who takes software from problem to working design: application development, system design, backend services and APIs, frontend applications, developer platforms and software infrastructure. Combines professional engineering and team support at All For Tech Empowerment Foundation with independent work on runtimes, developer tools and platform architecture. Values clear structure, safe behaviour and software that others can maintain.
 
 ## Engineering Capabilities
 
-- **Software design:** Requirements analysis, application architecture, modular design, system boundaries, API design, data modelling, and versioned contracts.
-- **Application engineering:** TypeScript, JavaScript, Node.js, React, Next.js, Go, C#/.NET, web applications, backend services, and command-line applications.
-- **Platforms and runtime systems:** Registries, dependency resolution, execution models, workflow orchestration, durable state, and cross-language integration.
-- **AI integration and engineering:** LLM provider integration, prompt and context design, structured generation, guarded automation, and controlled AI-assisted development.
-- **Quality and reliability:** Testing, debugging, validation, security boundaries, access control, process safety, and maintainable software design.
+- **Software Engineering and Architecture:** Requirements analysis, system design, modular architecture, technical decision-making.
+- **Application and Web Engineering:** TypeScript, JavaScript, React, Next.js, command-line applications, design systems.
+- **Backend, APIs and Data Systems:** Node.js, Go, C#/.NET, API design, data modelling, database management.
+- **Platforms, Runtime Systems and Automation:** Runtime design, workflow orchestration, developer tooling, dependency management.
+- **AI Integration:** Language-model integration, structured outputs, approval-controlled automation, AI-assisted engineering with human review.
+- **Quality, Security and Reliability:** Testing, debugging, access control, isolated execution, failure recovery.
 
 ## Professional Experience
 
-**All For Tech Empowerment Foundation  |  Senior Software Engineer (Backend Engineering) & Internship Coordinator**
+### Senior Software Engineer (Backend Engineering) and Internship Coordinator
 
-_2024–Present  |  Kano, Nigeria  |  Hybrid  |  allfortech.org_
+**All For Tech Empowerment Foundation**  |  [allfortech.org](https://allfortech.org)
 
-- Build and extend software supporting the organisation’s programmes and operational needs, with responsibility spanning backend engineering, application features, and organisational systems.
-- Design and maintain backend APIs and the data flows that support application features; manage and maintain the organisation’s primary database.
-- Investigate complex technical issues, resolve backend problems, and help colleagues work through difficult engineering challenges in a small cross-functional team.
-- Coordinate internship activities and contribute to planning and organising online and in-person events alongside engineering responsibilities.
+_2024–Present  |  Kano, Nigeria  |  Hybrid_
 
-### Selected organisational software work
+All For Tech applies technology to challenges affecting underserved communities.
 
-**Think-Ink — AI Content Generation Platform**
+- Carry senior backend engineering responsibility for software the organisation develops and maintains.
+- Manage and maintain the organisation's primary database.
+- Design and maintain backend APIs, data flows and integrations behind application features.
+- Build and extend software, including web platforms, that supports programmes and operations.
+- Diagnose complex technical problems and help colleagues resolve difficult engineering challenges.
+- Coordinate the internship programme's activities and help organise online and in-person events.
 
-_Repository: [AllForTech/Think-Ink_content_generator](https://github.com/AllForTech/Think-Ink_content_generator)_
+## Community Contribution
 
-- Built and extended AI-assisted content-generation workflows using Google Gemini through the Vercel AI SDK, including streamed generation and prompt/context refinement.
-- Connected web research and URL extraction to generation workflows, and implemented content persistence and retrieval using Supabase, PostgreSQL, and Drizzle ORM.
-- Worked on authentication, protected application routes, dashboard content management, API-key handling, webhooks, and image-storage workflows.
+### 3Kobo: open-source technical education initiative
 
+[Repository](https://github.com/AllForTech/3kobo)  |  [Project-ideas proposal](https://github.com/AllForTech/3kobo/pull/1)
 
-<!-- PAGEBREAK -->
-
-# Professional Experience and Learning
-
-**Additional contributions and independent engineering**
-
-## Community and Open-Source Contribution
-
-**3Kobo — Open-Source EdTech and Language Infrastructure**
-
-_Repository: [AllForTech/3kobo](https://github.com/AllForTech/3kobo)  |  Contribution: [Project-ideas proposal](https://github.com/AllForTech/3kobo/pull/1)_
-
-Authored a Google Summer of Code project-ideas proposal for a technical-vocabulary initiative focused on Hausa, Yoruba, and Igbo. The proposal framed potential work across multilingual data structures and validation, contributor-facing tools, public APIs, and offline-first learning experiences.
-
-## Independent Engineering Work
-
-Alongside my organisational role, I own and develop independent software projects. They demonstrate work across application engineering, platform architecture, development tools, AI integration, security, and runtime design. The following five case studies are each presented on a separate page.
-
-- **Neuron** — Runtime for composing and operating systems from independent executable capabilities.
-- **Gus** — AI-assisted CLI for organising repository changes through reviewable Git workflows.
-- **simplify.dev** — Registry-led platform for discovering, installing, and adapting reusable software assets.
-- **Lazarus** — Interactive documentation and controlled command-execution platform architecture.
-- **ZERO** — Modular, simulation-driven 3D game-platform architecture and creator workflows.
-
-## Education and Professional Learning
-
-**Self-Directed Software Engineering Study**
-
-_2021–Present_
-
-Self-taught software engineer with sustained independent, project-based learning across software engineering fundamentals, application and system design, backend development, APIs, data systems, frontend application development, runtime systems, AI integration, testing, reliability, and security. Practical learning is supported by building software, investigating technical problems, and applying new concepts in engineering work.
-
-## Technical Breadth
-
-**Languages and platforms:** TypeScript, JavaScript, Go, C#, .NET, Node.js, React, Next.js, Godot, and GDScript.
-
-**Engineering areas:** Application and system architecture; APIs and data modelling; backend and web application development; CLI and development tools; runtime and workflow systems; AI integration; identity and security; testing and reliability; design systems.
-
+Wrote a Google Summer of Code project-ideas proposal for developing technical vocabulary in Hausa, Yoruba and Igbo. It outlines possible work on translation data, contributor interfaces, a public API and an offline-first mobile application. The contribution is the proposal; it does not include building those systems.
 
 <!-- PAGEBREAK -->
 
 # Neuron
 
-**Composable software runtime and capability platform**
+**A runtime for building applications from independent components**
 
-_Role: Project Owner  |  Repository: [neuron-runtime/neuron](https://github.com/neuron-runtime/neuron)_
+_Project owner  |  Repository: [neuron-runtime/neuron](https://github.com/neuron-runtime/neuron)_
 
-## Why this project exists
+## Problem and purpose
 
-Application composition can become tightly coupled to the language, service, or execution technology behind each component. Neuron addresses that problem by giving independent capabilities clear contracts and a shared way to describe how they work together.
+As applications grow, the logic that connects their parts often becomes tied to the language and technology of each part. Changing or reusing one component then means reworking others. Neuron was created to separate how an application is put together from how each component is built.
 
-## Overview
+## Project overview
 
-Neuron is a runtime for building and operating software systems from executable capabilities. A system is described as an Assembly: the capabilities it uses and the relationships between them. The runtime compiles that description and coordinates execution without needing to understand each capability’s business logic. TypeScript and YAML authoring converge on one canonical representation, while capabilities can run in supported execution environments.
+Neuron is a software runtime that lets independently developed capabilities be combined into larger applications. Developers describe what a system should do and how its parts connect; the runtime coordinates the work, including across different implementation technologies.
 
 ## Engineering contribution
 
-- Designed and implemented the capability and Assembly model, keeping system composition separate from the implementation of individual capabilities.
-- Built the Go-based application and runtime tooling for authoring, validation, compilation, dependency resolution, registration, and execution.
-- Developed TypeScript authoring APIs and language-neutral contracts that let independently implemented capabilities work within one system.
-- Worked on execution scheduling, lifecycle management, retries, durable waits, resumption, and recovery across runtime operations.
-- Established verification and testing across the compiler, runtime, SDKs, providers, and execution boundaries.
+- Designed a reusable runtime and composition model that keeps application structure independent of individual components.
+- Built the core runtime and command-line tooling in Go.
+- Developed TypeScript libraries for defining applications, with integration for components written in other languages.
+- Engineered the coordination of running work, including scheduling, retries, pausing, resuming and recovery after interruption.
+- Established automated testing across the runtime and its developer libraries.
 
 ## Skills and engineering knowledge
 
-Runtime and execution-engine design; Go application engineering; TypeScript SDK design; system composition; distributed systems; API and contract design; dependency and artifact management; scheduling and workflow orchestration; reliability; testing.
+Runtime and system architecture; distributed systems; execution orchestration; cross-language engineering; developer library and API design; reliability engineering; testing.
 
-## Technology
+## Technologies
 
-Go, TypeScript, YAML, WebAssembly, .NET SDK integration, JSON Schema, Protobuf.
-
+Go, TypeScript, WebAssembly, .NET.
 
 <!-- PAGEBREAK -->
 
 # Gus
 
-**AI-assisted Git workflow automation**
+**AI-assisted organisation of Git changes into branches and commits**
 
-_Role: Project Owner  |  Repository: [the-mindful-dude/gus](https://github.com/the-mindful-dude/gus)_
+_Project owner  |  Repository: [the-mindful-dude/gus](https://github.com/the-mindful-dude/gus)_
 
-## Why this project exists
+## Problem and purpose
 
-Organising repository changes into clear, reviewable work takes judgment: related changes need to be grouped, work needs a clear explanation, and consequential repository operations need to remain under the user’s control. Gus applies AI to the planning task without handing repository access to the model.
+After a period of work, developers often face a mixed set of changes that must be grouped, described and committed. Doing this well takes judgment and time, and automating it carelessly risks damaging work. Gus was created to assist with that judgment while keeping the developer in control.
 
-## Overview
+## Project overview
 
-Gus is a command-line tool that inspects repository changes and proposes a structured Git workflow. It can recommend how work should be grouped and presented, while the application validates the proposed plan and carries out only the operations allowed by configured approval rules. The design keeps AI-assisted judgment separate from repository changes.
+Gus is a command-line tool that uses AI to analyse changes in a Git repository and recommend how to organise them into branches and commits. It validates each recommendation and keeps repository operations under explicit application rules and user approval. It is not an AI coding agent: it organises changes and does not write code.
 
 ## Engineering contribution
 
-- Designed and built the CLI workflow for inspecting repository changes, preparing plans, reviewing proposed actions, and checking the resulting repository state.
-- Integrated Google and OpenAI model providers to interpret repository context and return structured workflow recommendations.
-- Applied explicit validation and configurable approval rules before repository changes are carried out.
-- Protected existing local work through repository-state checks and safeguards against unintended changes.
-- Designed resumable workflows and post-operation verification so interrupted work can be continued and reviewed.
+- Designed and built the full command-line workflow, from analysing changes to reviewing and applying a plan.
+- Integrated Google and OpenAI models to produce structured, checkable recommendations.
+- Built validation and configurable approval rules that govern every repository change.
+- Protected existing work with checks before and after operations, and support for resuming interrupted tasks.
 
 ## Skills and engineering knowledge
 
-AI integration; prompt and context design; structured generation; TypeScript and Node.js CLI engineering; Git workflow automation; workflow orchestration; policy and approval design; state consistency; process safety; testing and validation.
+AI integration in real software workflows; AI feature design; Git workflow automation; safe automation and user approval; command-line application development; application architecture; reliability; testing.
 
-## Technology
+## Technologies
 
-TypeScript, Node.js, Vercel AI SDK, Google and OpenAI providers, Zod, Git.
-
+TypeScript, Node.js, Vercel AI SDK, Google and OpenAI models, Git.
 
 <!-- PAGEBREAK -->
 
 # simplify.dev
 
-**Registry-driven platform for reusable software**
+**A platform for installing and adapting reusable software capabilities**
 
-_Role: Project Owner  |  Repository: [the-mindful-dude/simplify](https://github.com/the-mindful-dude/simplify)_
+_Project owner  |  Repository: [the-mindful-dude/simplify](https://github.com/the-mindful-dude/simplify)_
 
-## Why this project exists
+## Problem and purpose
 
-Teams repeatedly rebuild more than interface components: they recreate state, accessibility, integrations, loading and error handling, and the surrounding workflows. simplify.dev treats complete software capabilities as reusable assets that can be discovered, configured, installed, and adapted in an existing application.
+Developers repeatedly rebuild the same functionality: forms, dashboards, data tables, service integrations and the loading, error and accessibility behaviour around them. Copied snippets cover only part of the job. simplify.dev was created to make complete capabilities reusable.
 
-## Overview
+## Project overview
 
-simplify.dev is a development platform organised around a registry, command-line installer, and web catalogue. Its asset model covers UI components, functional blocks, framework-independent logic, integrations, recipes, templates, and libraries. The platform is designed to support package-based, source-based, and hybrid installation while preserving clear ownership of the code inside a consuming project.
+simplify.dev is a developer platform where reusable software can be discovered through a web application and installed through a command-line tool. It covers interface components, larger feature blocks, application logic, integrations and templates, which developers can use as managed packages or as source code they adapt.
 
 ## Engineering contribution
 
-- Designed the asset taxonomy, metadata model, library relationships, and versioning approach for reusable software beyond isolated snippets.
-- Defined registry and installation workflows covering dependency resolution, compatibility, package and source delivery, and hybrid installation.
-- Designed safeguards for existing project files, including conflict handling and modification-aware updates.
-- Established the boundaries between registry services, CLI workflows, the web catalogue, GitHub integration, and shared UI foundations.
-- Designed a TypeScript-first monorepo and shared design system to keep the platform’s catalogue and reusable assets consistent.
+- Designed the product and platform architecture connecting the web catalogue, command-line tool and software registry.
+- Defined how reusable assets are organised, versioned and combined with their dependencies.
+- Designed installation that respects existing project files and local modifications.
+- Designed the web experience and a shared design system for consistent, accessible interfaces.
+- Structured the codebase as a TypeScript monorepo with clear boundaries between platform parts.
 
 ## Skills and engineering knowledge
 
-Development-platform architecture; registry and package-system design; TypeScript and monorepo engineering; dependency resolution; CLI design; React and Next.js application architecture; API and schema design; filesystem safety; design systems; software developer experience.
+Product thinking; developer-platform architecture; command-line engineering; package systems and dependency management; web application engineering; design systems; safe file handling; developer experience.
 
-## Technology
+## Technologies
 
-TypeScript, Node.js, React, Next.js, pnpm, Turborepo, Radix UI, CSS Modules.
-
+TypeScript, React, Next.js, Node.js, pnpm, Turborepo.
 
 <!-- PAGEBREAK -->
 
 # Lazarus
 
-**Interactive documentation and controlled command execution**
+**Interactive documentation with safe command execution**
 
-_Role: Project Owner  |  Repository: [the-mindful-dude/lazarus-cloud](https://github.com/the-mindful-dude/lazarus-cloud)_
+_Project owner  |  Repository: [the-mindful-dude/lazarus-cloud](https://github.com/the-mindful-dude/lazarus-cloud)_
 
-## Why this project exists
+## Problem and purpose
 
-Technical documentation often explains a command but separates the reader from the environment needed to try it. Lazarus brings explanation, command composition, execution, and output into one learning experience, while treating execution as a security-sensitive operation.
+Technical documentation explains commands but leaves readers to try them somewhere else, where instructions and results become disconnected. Lazarus was designed to close the gap between reading about a tool and practising with it.
 
-## Overview
+## Project overview
 
-Lazarus is an interactive documentation and software-execution platform designed around real command execution in temporary isolated environments. Readers can explore an experience, compose commands, run them, and inspect the actual output alongside the material that explains the task. The product architecture separates documentation, interaction, identity, execution control, and runtime infrastructure.
+Lazarus is a platform design that connects documentation with practical command execution. People can learn a concept, try the commands and inspect the results in one environment. Because running commands carries risk, execution happens in isolated, temporary environments.
 
 ## Engineering contribution
 
-- Defined the product experience connecting technical explanations, command discovery, command composition, execution, and searchable output.
-- Designed the platform boundaries across web, desktop, CLI, authentication, and a central execution control plane.
-- Specified a security model based on isolated temporary environments, explicit policy decisions, resource limits, and controlled command execution.
-- Designed shared interaction and session contracts so clients can present the same execution and transcript behaviour.
-- Addressed identity, tenant separation, and reusable design-system foundations as part of the overall platform architecture.
+- Designed the integrated experience of reading, composing commands, running them and reviewing output.
+- Designed an architecture spanning web, desktop and command-line applications with shared behaviour.
+- Defined a security approach based on isolated execution, restricted permissions and resource limits.
+- Designed identity and access boundaries that keep users and organisations separate.
+- Specified shared data contracts so components written in different languages work consistently.
 
 ## Skills and engineering knowledge
 
-Platform and system architecture; security engineering; execution isolation; authentication and access design; API and contract design; cross-language integration; state-driven interfaces; technical learning; design systems; reliability.
+Platform and system architecture; security-conscious design; isolated execution; authentication and access control; cross-language platform design; API contracts; developer education and interface design.
 
-## Technology
+## Technologies
 
-TypeScript, Next.js, Go, C#/.NET, Tauri, rootless Podman, Better Auth, JSON Schema.
-
+TypeScript, Next.js, Go, C#/.NET, Tauri, containers.
 
 <!-- PAGEBREAK -->
 
 # ZERO
 
-**Modular, simulation-driven 3D game platform**
+**Architecture for a reusable, simulation-driven 3D game platform**
 
-_Role: Project Owner  |  Repository: [the-mindful-dude/zero](https://github.com/the-mindful-dude/zero)_
+_Project owner  |  Repository: [the-mindful-dude/zero](https://github.com/the-mindful-dude/zero)_
 
-## Why this project exists
+## Problem and purpose
 
-A new game mission should not need to rebuild character movement, physics, interaction, artificial intelligence, and other foundational systems. ZERO separates the reusable simulation foundation from the mission-specific experience so different scenarios can use consistent game rules.
+New game missions often rebuild the same foundations, such as movement, physics, interaction and character behaviour. ZERO was designed so that one set of simulation systems can support many different mission experiences with consistent rules.
 
-## Overview
+## Project overview
 
-ZERO is a game-platform architecture built around a reusable runtime, creator tooling, and a mission ecosystem. It separates the player’s persistent character identity, authoritative simulation systems, reusable gameplay capabilities, mission composition, and presentation. A mission defines its world and objectives by combining platform capabilities rather than owning a separate set of core simulation rules.
+ZERO is an architecture and platform design for a 3D game, not a completed or released game. Shared simulation systems and gameplay capabilities sit beneath individual missions. A player application runs the experiences, and creator tooling built on the Godot editor is intended for composing them.
 
 ## Engineering contribution
 
-- Designed the platform model connecting the player-facing game, Godot-based creator environment, and mission-distribution ecosystem.
-- Defined clear ownership boundaries between player identity, physics and physiology, gameplay capabilities, mission rules, and presentation.
-- Designed mission and capability contracts covering configuration, dependencies, lifecycle, permissions, compatibility, and validation.
-- Planned creator workflows for composing missions, configuring capabilities, testing experiences, and preparing distributable content.
-- Considered Android constraints, offline play, mission isolation, and scalable simulation detail as core platform requirements.
+- Designed the separation between shared game systems and individual mission experiences.
+- Designed how gameplay capabilities are defined, combined and reused across missions.
+- Defined the relationship between the player application, creator tooling and mission distribution.
+- Planned for mobile device constraints, offline play and adjustable simulation detail.
 
 ## Skills and engineering knowledge
 
-Game-platform architecture; simulation and gameplay systems design; system boundaries; contract and schema design; Godot and GDScript; 3D asset pipelines; mobile constraints; creator-tooling design; resource management; product architecture.
+Game-platform architecture; simulation design; modular system design; interface contract design; creator-tooling design; mobile and offline considerations; product architecture.
 
-## Technology
+## Technologies
 
-Godot 4.7.2, GDScript, Android, glTF 2.0 / GLB.
+Godot, GDScript, Android, glTF.
+
+<!-- PAGEBREAK -->
+
+## Professional Learning
+
+**Self-directed software engineering study, 2021–Present**
+
+Project-based learning in software fundamentals, application and system design, backend and frontend development, APIs and data, runtime systems, AI integration, testing and security.
+
+## Technical Breadth
+
+**Languages:** TypeScript, JavaScript, Go, C#, GDScript.
+
+**Frameworks and platforms:** Node.js, .NET, React, Next.js, Godot.

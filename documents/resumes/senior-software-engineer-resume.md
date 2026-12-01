@@ -2,73 +2,78 @@
 
 **Senior Software Engineer**
 
-Kano, Nigeria  |  muhammad.awaisu.ahmed@gmail.com  |  +234 813 805 3350
+Kano, Nigeria  |  [muhammad.awaisu.ahmed@gmail.com](mailto:muhammad.awaisu.ahmed@gmail.com)  |  [+234 813 805 3350](tel:+2348138053350)
 
-X: @TheMindfulDude1  |  LinkedIn: linkedin.com/in/muhammad-a-ahmed  |  GitHub: github.com/the-mindful-dude
+[X: @TheMindfulDude1](https://x.com/TheMindfulDude1)  |  [LinkedIn: muhammad-a-ahmed](https://www.linkedin.com/in/muhammad-a-ahmed)  |  [GitHub: the-mindful-dude](https://github.com/the-mindful-dude)
 
 ## Professional Summary
 
-Senior Software Engineer with professional backend engineering experience and independent work across web applications, APIs, development platforms, and runtime systems. Works across requirements, system design, implementation, and validation, with a focus on reliable application behaviour, clear interfaces, security, and maintainability. Experience includes TypeScript/JavaScript, React/Next.js, Go, C#/.NET, data systems, and AI-enabled software workflows.
+Senior Software Engineer with broad capability across applications, system design, backend services and APIs, web frontends and developer platforms. Pairs professional engineering and team support with independently owned work on runtimes, developer tools and platform architecture.
 
-## Core Engineering Strengths
+## Engineering Capabilities
 
-Application and system architecture; backend and web application development; API and data design; TypeScript and Go engineering; React and Next.js; development tools and CLI applications; runtime and workflow systems; AI integration and guarded automation; testing, reliability, and security.
+- **Software Engineering and Architecture:** Requirements analysis, system design, modular architecture, technical decision-making.
+- **Application and Web Engineering:** TypeScript, JavaScript, React, Next.js, command-line applications, design systems.
+- **Backend, APIs and Data Systems:** Node.js, Go, C#/.NET, API design, data modelling, database management.
+- **Platforms, Runtime Systems and Automation:** Runtime design, workflow orchestration, developer tooling, dependency management.
+- **AI Integration:** Language-model integration, structured outputs, approval-controlled automation, AI-assisted engineering with human review.
+- **Quality, Security and Reliability:** Testing, debugging, access control, isolated execution, failure recovery.
 
 ## Professional Experience
 
-**All For Tech Empowerment Foundation  |  Senior Software Engineer (Backend Engineering) & Internship Coordinator**
+### Senior Software Engineer (Backend Engineering) and Internship Coordinator
+
+**All For Tech Empowerment Foundation**  |  [allfortech.org](https://allfortech.org)
 
 _2024–Present  |  Kano, Nigeria  |  Hybrid_
 
-- Build and extend software for organisational programmes and operations, spanning backend services, APIs, application features, and data flows.
-- Manage and maintain the organisation’s primary database and support the reliability of its application data.
-- Investigate complex technical issues, resolve backend problems, and support colleagues across a small cross-functional team.
-- Coordinate internship activities and contribute to the planning and delivery of organisational events.
+All For Tech applies technology to challenges affecting underserved communities.
 
-### Selected software contribution — Think-Ink
-
-_Repository: [AllForTech/Think-Ink_content_generator](https://github.com/AllForTech/Think-Ink_content_generator)_
-
-- Built and extended AI content-generation workflows using Google Gemini and the Vercel AI SDK, including streamed responses and refined generation context.
-- Integrated web research and URL extraction, and developed persistence, authentication, dashboard, and media-management workflows using Supabase and PostgreSQL.
-
+- Carry senior backend engineering responsibility for software the organisation develops and maintains.
+- Manage and maintain the organisation's primary database.
+- Design and maintain backend APIs, data flows and integrations behind application features.
+- Build and extend software, including web platforms, that supports programmes and operations.
+- Diagnose complex technical problems and help colleagues resolve difficult engineering challenges.
+- Coordinate the internship programme's activities and help organise online and in-person events.
 
 <!-- PAGEBREAK -->
 
-# Muhammad Awaisu Ahmed
+## Selected Projects
 
-**Senior Software Engineer | Selected Engineering Work**
+### Neuron
 
-## Independent Projects
+Designed and built a runtime that combines independently developed components into larger applications, coordinating execution, retries and recovery across languages.
 
-**Neuron — Composable Software Runtime**
+_Go, TypeScript, runtime architecture, distributed systems  |  [neuron-runtime/neuron](https://github.com/neuron-runtime/neuron)_
 
-Built a runtime and developer tooling for composing software from independent executable capabilities. Work spans Go runtime engineering, TypeScript authoring APIs, compilation, dependency resolution, execution coordination, and reliability. **Skills:** Go, TypeScript, runtime design, system composition, distributed systems, contracts, testing. **Repository:** [neuron-runtime/neuron](https://github.com/neuron-runtime/neuron)
+### Gus
 
-**Gus — AI-Assisted Git Workflow Automation**
+Built a command-line tool that uses AI to recommend how Git changes should be organised, with validation and user approval before any repository operation.
 
-Built a CLI that uses AI to recommend how repository changes should be organised, while keeping repository operations within explicit validation and approval rules. **Skills:** AI integration, structured generation, TypeScript CLI engineering, Git automation, workflow orchestration, process safety. **Repository:** [the-mindful-dude/gus](https://github.com/the-mindful-dude/gus)
+_TypeScript, AI integration, Git automation, safe workflow design  |  [the-mindful-dude/gus](https://github.com/the-mindful-dude/gus)_
 
-**simplify.dev — Reusable Software Registry**
+### simplify.dev
 
-Designed a registry-led platform for discovering and installing complete reusable software capabilities through a web catalogue and CLI. **Skills:** platform architecture, package and registry design, TypeScript, React/Next.js, dependency resolution, design systems. **Repository:** [the-mindful-dude/simplify](https://github.com/the-mindful-dude/simplify)
+Designed a platform with a web catalogue and command-line tool for installing and adapting complete software capabilities, with dependency management and safeguards for existing files.
 
-**Lazarus — Interactive Documentation and Execution**
+_TypeScript, React, Next.js, platform architecture, design systems  |  [the-mindful-dude/simplify](https://github.com/the-mindful-dude/simplify)_
 
-Designed a platform architecture that connects technical documentation with command composition and isolated execution. **Skills:** platform architecture, security engineering, cross-language contracts, identity, execution isolation, interaction design. **Repository:** [the-mindful-dude/lazarus-cloud](https://github.com/the-mindful-dude/lazarus-cloud)
+### Lazarus
 
-**ZERO — Simulation-Driven Game Platform**
+Designed a platform that joins technical documentation with command execution in isolated environments, across web, desktop and command-line applications.
 
-Designed a modular game-platform architecture separating player identity, simulation systems, reusable capabilities, and mission composition. **Skills:** simulation architecture, Godot/GDScript, contract design, 3D workflows, mobile constraints, creator tooling. **Repository:** [the-mindful-dude/zero](https://github.com/the-mindful-dude/zero)
+_Platform architecture, security-conscious design, TypeScript, Go, C#/.NET  |  [the-mindful-dude/lazarus-cloud](https://github.com/the-mindful-dude/lazarus-cloud)_
+
+### ZERO
+
+Designed the architecture for a 3D game platform in which shared simulation systems support different missions, with creator tooling, mobile and offline use considered.
+
+_System architecture, simulation design, Godot, GDScript  |  [the-mindful-dude/zero](https://github.com/the-mindful-dude/zero)_
 
 ## Community Contribution
 
-**3Kobo:** Authored a Google Summer of Code project-ideas proposal for multilingual technical vocabulary infrastructure in Hausa, Yoruba, and Igbo, outlining data, contributor, API, and offline-learning work. Repository: [AllForTech/3kobo](https://github.com/AllForTech/3kobo).
+**3Kobo:** Wrote a Google Summer of Code [project-ideas proposal](https://github.com/AllForTech/3kobo/pull/1) for technical vocabulary in Hausa, Yoruba and Igbo.
 
-## Education and Technical Breadth
+## Professional Learning
 
-**Learning:** Self-directed, project-based software engineering study, 2021–Present.
-
-**Languages and platforms:** TypeScript, JavaScript, Go, C#, .NET, Node.js, React, Next.js, Godot, GDScript.
-
-**Engineering:** Application architecture, backend systems, APIs, data modelling, development tools, runtime systems, AI integration, security, testing, reliability, and design systems.
+Self-directed software engineering study, 2021–Present.

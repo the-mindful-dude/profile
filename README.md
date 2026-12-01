@@ -21,6 +21,7 @@ profile/
 │   └── [one case-study file per project]
 ├── documents/
 │   ├── DOCUMENT-STANDARDS.md
+│   ├── cv/
 │   ├── resumes/
 │   ├── cover-letters/
 │   └── portfolio/
@@ -43,9 +44,9 @@ The Markdown files in the profile, experience, education, skills, and projects f
 
 The broad Senior Software Engineer materials are maintained in these files:
 
-- [Master CV](documents/master-cv.md) — comprehensive professional record with a separate page for each independent project.
-- [Senior Software Engineer resume](documents/resumes/senior-software-engineer-resume.md) — concise, role-neutral resume.
-- [Engineering portfolio](documents/portfolio/engineering-portfolio.md) — standalone project case studies.
+- [Master CV](documents/cv/master-cv.md) — comprehensive professional record with one page for each independent project. [DOCX](documents/cv/master-cv.docx) · [PDF](documents/cv/master-cv.pdf)
+- [Senior Software Engineer resume](documents/resumes/senior-software-engineer-resume.md) — concise, role-neutral resume. [DOCX](documents/resumes/senior-software-engineer-resume.docx) · [PDF](documents/resumes/senior-software-engineer-resume.pdf)
+- [Engineering portfolio](documents/portfolio/engineering-portfolio.md) — introduction and five recruiter-friendly case studies. [DOCX](documents/portfolio/engineering-portfolio.docx) · [PDF](documents/portfolio/engineering-portfolio.pdf)
 
 ## Professional positioning
 
@@ -65,6 +66,8 @@ Describe this capability through evidence of:
 Describe the actual workflow and the user's own contribution. Do not imply that agents independently own engineering decisions, or claim productivity gains, quality improvements, or other metrics without evidence.
 
 ## Project case-study standard
+
+This standard applies to the detailed records in `projects/`. Career documents summarise those records in plain language; see [document standards](documents/DOCUMENT-STANDARDS.md#9-career-document-content).
 
 Each project should be documented in a single file under `projects/`. A case study should explain the engineering substance of the work, not merely repeat a repository description or list technologies.
 

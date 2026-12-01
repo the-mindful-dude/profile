@@ -144,3 +144,28 @@ Before sharing a PDF:
 This visual system is the default for CVs, cover letters, professional summaries, and portfolio documents. A document may use a different structure when its purpose requires it, but it should retain the same restrained palette, typography discipline, and readable hierarchy.
 
 Employer instructions always take precedence over these defaults. When an ATS or application portal requires a plain format, use the plain format.
+
+## 9. Career Document Content
+
+### Purpose of each document
+
+- **Master CV:** the comprehensive professional record, including five one-page project case studies.
+- **Resume:** a recruiter-facing overview, normally two pages, with short project summaries.
+- **Engineering portfolio:** an introduction followed by one case study per project, with slightly more context than the CV.
+
+### Project writing
+
+Use this order: name and short description; repository link; problem and purpose; project overview; engineering contribution (3–5 strong points, six at most); skills and engineering knowledge; relevant technologies.
+
+- Write for a recruiter or engineering manager. Explain the problem, what was designed or built, and why it is useful.
+- Leave internal component names, file formats and implementation mechanisms in `projects/`.
+- Do not include project status, branch or commit information.
+- Describe design work as design. ZERO is an architecture and platform design, not a shipped game.
+- Describe the 3Kobo contribution as a project-ideas proposal only.
+- Do not include Think-Ink in any career document.
+- Do not invent metrics or achievements.
+
+### Contacts and page breaks
+
+- Make email, phone, X, LinkedIn and GitHub clickable, with short visible text.
+- Start each project on a new page and keep it to exactly one page. Let other Master CV sections flow, keeping the section after the last project off that project's page.
